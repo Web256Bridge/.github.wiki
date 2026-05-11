@@ -10,7 +10,7 @@ This document defines the standardized structure used to document requests and o
 
 |Index|Section|Description|
 |--|--|--|
-|1|Name|Use a `#` heading representing the request name.|
+|1|Name|Use a `#` heading representing the request name followed by a paragraph stating the request type.|
 |2|Description|Use a `##` heading followed by a paragraph describing the purpose and operational behavior of the request.|
 |3|Path|Use a `##` heading followed by a paragraph containing the request path and method.|
 |4|Headers|Use a `##` heading followed by a table describing expected headers. If the request does not require additional headers, write: `This request does not expect additional defined headers.`|
