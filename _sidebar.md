@@ -1,14 +1,15 @@
-# Schemas
+# API
 
-- [[Request|001-request]]
-- [[Flow|002-flow]]
+- [[Signup|001-signup]]
 
 # Infrastructure
 
-- [[URLs|001-URLs]]
-- [[Exceptions|002-exceptions]]
-- [[Throttler|003-throttler]]
+- [[URLs|URLs]]
+- [[Throttler|throttler]]
+- [[Sentinel|sentinel]]
+- [[Arbiter|arbiter]]
 
-# Requests
+# Schemas
 
-- [[Signup|001-signup]]
+- [[Flow|flow]]
+- [[Request|request]]
