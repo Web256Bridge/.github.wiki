@@ -1,15 +1,19 @@
-# API
+# Home
+
+- [[Home|Home]]
+
+## API
 
 - [[Signup|001-signup]]
 
-# Infrastructure
+## Infrastructure
 
 - [[URLs|URLs]]
 - [[Throttler|throttler]]
 - [[Sentinel|sentinel]]
 - [[Arbiter|arbiter]]
 
-# Schemas
+## Schemas
 
 - [[Flow|flow]]
 - [[Request|request]]
