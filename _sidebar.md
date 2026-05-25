@@ -5,6 +5,7 @@
 ## API
 
 - [[Signup|001-signup]]
+- [[DeleteUser|002-delete-user]]
 
 ## Infrastructure
 
