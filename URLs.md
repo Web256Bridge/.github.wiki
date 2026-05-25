@@ -1,28 +1,28 @@
 # RBAC API
 
-## Health 
+## Health
 
 1. `health/`
 
 A lightweight endpoint to verify the API is reachable and core services are operational. Equivalent to a Redis PING/PONG.
 
-|##| Method |Description |
+|##| Method | Description |
 |--|--|--|
 |01| GET | Returns the current health status of the API |
 
 ## Authentication
 
-### Sign
+### Authenticate
 
-2. `sign/`
+2. `identities/authenticate/`
 
 Handles all JWT authentication operations — signin, token refresh, and signout.
 
 |##| Method | Description |
 |--|--|--|
-|02| POST | Sign-in issue access and refresh tokens |
-|03| PUT | Refresh issue a new access token using a valid refresh token |
-|04| DELETE | Sign-out invalidate the current refresh token |
+|02| POST | Sign-in — issue access and refresh tokens |
+|03| PUT | Refresh — issue a new access token using a valid refresh token |
+|04| DELETE | Sign-out — invalidate the current refresh token |
 
 ### Recovery
 
@@ -34,8 +34,8 @@ Manages user recovery keys.
 |--|--|--|
 |05| GET | Get status |
 |06| POST | Issue a new keys batch |
-|07| PUT | Rotate the existisng keys batch |
-|08| DELETE | Blacklists current keys batch |
+|07| PUT | Rotate the existing keys batch |
+|08| DELETE | Blacklist current keys batch |
 
 ## Identities
 
@@ -47,7 +47,7 @@ Core identity management — user creation and deletion.
 
 |##| Method | Description |
 |--|--|--|
-|09| POST | Sign-up create a new user |
+|09| POST | Sign-up — create a new user |
 |10| DELETE | Delete a user |
 
 ### Profile
@@ -77,13 +77,13 @@ Handles all password-related operations.
 
 ### Users
 
-7. `identities/authority/`
+7. `identities/authorize/`
 
 Manages user-level permission and group assignments.
 
 |##| Method | Description |
 |--|--|--|
-|16| PATCH |  Assign permissions or groups to a user |
+|16| PATCH | Assign permissions or groups to a user |
 |17| DELETE | Remove permissions or groups from a user |
 
 #### Activation
@@ -105,16 +105,15 @@ Handles role promotion and demotion within the privilege hierarchy.
 
 |##| Method | Description |
 |--|--|--|
-|20| PATCH | Promote or demote the user (provide the role) |
+|20| PATCH | Promote or demote the user (provide the role directly) |
 |21| POST | Promote a user: user → staff → admin → superuser |
 |22| DELETE | Demote a user: superuser → admin → staff → user |
-
 
 ### Permissions
 
 10. `permissions/`
 
-Manages permission.
+Manages permissions.
 
 |##| Method | Description |
 |--|--|--|
@@ -123,7 +122,7 @@ Manages permission.
 
 #### Permissions Authority
 
-11. `permissions/authority/`
+11. `permissions/authorize/`
 
 Manages permission assignments to users and groups.
 
@@ -145,7 +144,7 @@ Manages group records.
 
 #### Groups Authority
 
-13. `groups/authority/`
+13. `groups/authorize/`
 
 Manages group assignments to users and permissions.
 
