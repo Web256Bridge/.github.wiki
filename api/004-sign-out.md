@@ -1,3 +1,13 @@
+---
+id: 005
+title: Sign Out
+method: DELETE
+path: /identities/authenticate
+auth_required: false
+tags: [authentication, jwt, session, logout, blacklist]
+category: Identity
+---
+
 # Sign Out
 
 DELETE
@@ -8,7 +18,7 @@ Invalidates the current refresh token by blacklisting it and clears the refresh 
 
 ## Path
 
-`DELETE identities/authenticate/`
+`DELETE /identities/authenticate`
 
 ## Headers
 
@@ -28,12 +38,31 @@ This request does not expect a body.
 
 This request does not return a response body on success. The refresh token cookie is cleared.
 
-## Errors to Expect
+## Errors
 
-| Code | Field | Condition |
-|--|--|--|
-| 401 | `detail` | Refresh token cookie is missing. |
-| 401 | `detail` | Refresh token is invalid or has expired. |
+| Code | Field | Condition | Resolution |
+|--|--|--|--|
+| 401 | `detail` | Refresh token cookie is missing. | Nothing to sign out — the session is already inactive. |
+| 401 | `detail` | Refresh token is invalid or has expired. | Nothing to sign out — the token is already unusable. |
+
+## Database Queries
+
+### Success
+
+| Command | Description |
+|--|--|
+| `INSERT` | Blacklists the refresh token. |
+
+### Failure
+
+| Command | Description |
+|--|--|
+| `SELECT` | Validates the refresh token — missing, invalid, or expired. |
+
+## Related
+
+- `003-sign-in.md` — start a new session after signing out.
+- `004-refresh-jwt.md` — refresh the access token before it expires.
 
 ## Notes
 

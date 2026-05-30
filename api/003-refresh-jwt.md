@@ -1,4 +1,14 @@
-# Refresh
+---
+id: 004
+title: Refresh JWT
+method: PUT
+path: /identities/authenticate
+auth_required: false
+tags: [authentication, jwt, token, rotation]
+category: Identity
+---
+
+# Refresh JWT
 
 PUT
 
@@ -8,7 +18,7 @@ Rotates the JWT refresh token and issues a new access token. The existing refres
 
 ## Path
 
-`PUT identities/authenticate/`
+`PUT /identities/authenticate`
 
 ## Headers
 
@@ -34,16 +44,36 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 | Cookie | Value | Description |
 |--|--|--|
-| `refresh_token` | New JWT refresh token string | httpOnly, path scoped to `identities/authenticate/`, expires after 7 days |
+| `refresh_token` | New JWT refresh token string | httpOnly, path scoped to `identities/authenticate/`, expires after 7 days. |
 
-## Errors to Expect
+## Errors
 
-| Code | Field | Condition |
-|--|--|--|
-| 401 | `detail` | Refresh token cookie is missing. |
-| 401 | `detail` | Refresh token is invalid or has expired. |
-| 401 | `detail` | Account has been deactivated. |
-| 404 | `detail` | User referenced in the token payload no longer exists. |
+| Code | Field | Condition | Resolution |
+|--|--|--|--|
+| 401 | `detail` | Refresh token cookie is missing. | Sign in again to obtain a new refresh token. |
+| 401 | `detail` | Refresh token is invalid or has expired. | Sign in again to obtain a new refresh token. |
+| 401 | `detail` | Account has been deactivated. | Contact support. |
+| 404 | `detail` | User referenced in the token payload no longer exists. | Sign in with a valid account. |
+
+## Database Queries
+
+### Success
+
+| Command | Description |
+|--|--|
+| `SELECT` | Fetches the user record to verify existence and active state. |
+| `INSERT` | Blacklists the submitted refresh token. |
+
+### Failure
+
+| Command | Description |
+|--|--|
+| `SELECT` | Fetches the user record — not found or account is deactivated. |
+
+## Related
+
+- `003-sign-in.md` — obtain the initial refresh token.
+- `005-sign-out.md` — invalidate the refresh token and terminate the session.
 
 ## Notes
 

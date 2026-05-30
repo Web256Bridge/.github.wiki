@@ -1,3 +1,13 @@
+---
+id: 002
+title: Sign Up
+method: POST
+path: /identities
+auth_required: false
+tags: [authentication, registration, user, profile]
+category: Identity
+---
+
 # Sign Up
 
 POST
@@ -8,7 +18,7 @@ Creates a new user and its associated profile instance. The endpoint is public a
 
 ## Path
 
-`/identities`
+`POST /identities`
 
 ## Headers
 
@@ -48,17 +58,38 @@ This request does not expect query parameters.
 }
 ```
 
-## Errors to Expect
+## Errors
 
-| Code | Field | Condition |
-|--|--|--|
-| 400 | `username` | Missing, blank, shorter than 4 characters, longer than 12 characters, or contains non-alphanumeric characters. |
-| 400 | `password` | Missing, blank, or fails Django password validation — too short, too common, entirely numeric, or too similar to the username. |
-| 400 | `password_confirmation` | Does not match the `password` field. |
-| 409 | `username` | Username is already taken or has been blacklisted from a previously deleted user. |
+| Code | Field | Condition | Resolution |
+|--|--|--|--|
+| 400 | `username` | Missing, blank, shorter than 4 characters, longer than 12 characters, or contains non-alphanumeric characters. | Provide a username between 4–12 alphanumeric characters. |
+| 400 | `password` | Missing, blank, or fails Django password validation — too short, too common, entirely numeric, or too similar to the username. | Provide a password that meets Django's default validators. |
+| 400 | `password_confirmation` | Does not match the `password` field. | Ensure both fields are identical. |
+| 409 | `username` | Username is already taken or has been blacklisted from a previously deleted account. | Choose a different username. |
+
+## Database Queries
+
+### Success
+
+| Command | Description |
+|--|--|
+| `BEGIN` | Opens the transaction. |
+| `INSERT` | Creates the user record. |
+| `INSERT` | Creates the associated profile instance. |
+| `COMMIT` | Commits the transaction. |
+
+### Failure
+
+| Command | Description |
+|--|--|
+| `BEGIN` | Opens the transaction. |
+| `INSERT` | Creates the user record — fails on the subsequent profile insert or constraint violation. |
+| `ROLLBACK` | Rolls back all changes — no partial data is persisted. |
+
+## Related
+
+- `003-sign-in.md` — sign in after a successful registration.
 
 ## Notes
 
-- Creating a user automatically creates an associated profile instance within the same database transaction. If profile creation fails, the user record is rolled back and no partial data is persisted.
-
-- On failure after the transaction begins, the following queries are performed and rolled back: `BEGIN`, `INSERT user`. On success: `BEGIN`, `INSERT user`, `INSERT profile`.
+Creating a user automatically creates an associated profile instance within the same database transaction. If profile creation fails, the user record is rolled back and no partial data is persisted.

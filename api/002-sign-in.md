@@ -1,3 +1,13 @@
+---
+id: 003
+title: Sign In
+method: POST
+path: /identities/authenticate
+auth_required: false
+tags: [authentication, jwt, session, login]
+category: Identity
+---
+
 # Sign In
 
 POST
@@ -8,7 +18,7 @@ Authenticates a user by verifying their credentials. On success, issues a JWT ac
 
 ## Path
 
-`POST identities/authenticate/`
+`POST /identities/authenticate`
 
 ## Headers
 
@@ -37,17 +47,37 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 | Cookie | Value | Description |
 |--|--|--|
-| `refresh_token` | JWT refresh token string | httpOnly, path scoped to `identities/authenticate/`, expires after 7 days |
+| `refresh_token` | JWT refresh token string | httpOnly, path scoped to `identities/authenticate/`, expires after 7 days. |
 
-## Errors to Expect
+## Errors
 
-| Code | Field | Condition |
-|--|--|--|
-| 400 | `username` | Missing, blank, shorter than 4 characters, longer than 12 characters, or contains non-alphanumeric characters. |
-| 400 | `password` | Missing or blank. |
-| 401 | `detail` | Password is incorrect. |
-| 401 | `detail` | Account has been deactivated. |
-| 404 | `detail` | No account exists for the provided username. |
+| Code | Field | Condition | Resolution |
+|--|--|--|--|
+| 400 | `username` | Missing, blank, shorter than 4 characters, longer than 12 characters, or contains non-alphanumeric characters. | Provide a valid username. |
+| 400 | `password` | Missing or blank. | Provide the account password. |
+| 401 | `detail` | Password is incorrect. | Verify the password and try again. |
+| 401 | `detail` | Account has been deactivated. | Contact support. |
+| 404 | `detail` | No account exists for the provided username. | Check the username or register a new account. |
+
+## Database Queries
+
+### Success
+
+| Command | Description |
+|--|--|
+| `SELECT` | Fetches the user record by username. |
+
+### Failure
+
+| Command | Description |
+|--|--|
+| `SELECT` | Fetches the user record — not found or credentials do not match. |
+
+## Related
+
+- `002-sign-up.md` — create an account before signing in.
+- `004-refresh-jwt.md` — refresh the access token after it expires.
+- `005-sign-out.md` — terminate the session.
 
 ## Notes
 
