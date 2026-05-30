@@ -3,9 +3,12 @@
 - [[Home|Home]]
 
 ## API
-
+- [[Health|000-health]]
 - [[Signup|001-signup]]
-- [[DeleteUser|002-delete-user]]
+- [[Signin|002-signin]]
+- [[Refresh|003-refresh-jwt]]
+- [[Signout|004-sign-out]]
+- [[DeleteUser|005-delete-user]]
 
 ## Infrastructure
 
