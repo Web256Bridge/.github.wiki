@@ -4,8 +4,8 @@
 
 ## API
 - [[Health|000-health]]
-- [[Signup|001-signup]]
-- [[Signin|002-signin]]
+- [[Signup|001-sign-up]]
+- [[Signin|002-sign-in]]
 - [[Refresh|003-refresh-jwt]]
 - [[Signout|004-sign-out]]
 - [[DeleteUser|005-delete-user]]
