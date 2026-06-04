@@ -81,7 +81,7 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ## Notes
 
-Password validation complexity rules are not enforced on sign in — only presence is checked. The user's stored password may not pass current validators if rules changed after account creation.
+Password validation is enforced on sign in — the submitted password must pass Django's default validators before credentials are checked.
 
 Credentials are checked in the following order — password first, then activation state. This prevents information leakage about deactivated accounts.
 
