@@ -2,7 +2,7 @@
 id: 012
 title: Reset Password
 method: PATCH
-path: identities/password/
+path: identities/password
 auth_required: false
 tags: [password, reset, recovery, keys]
 category: Identity
@@ -18,7 +18,7 @@ Resets a user's password without requiring authentication. Uses a single-use rec
 
 ## Path
 
-`PATCH identities/password/`
+`PATCH identities/password`
 
 ## Headers
 

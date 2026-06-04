@@ -2,7 +2,7 @@
 id: 006
 title: Get Recovery Batch
 method: GET
-path: identities/recovery/
+path: identities/recovery
 auth_required: true
 tags: [recovery, keys, batch]
 category: Identity
@@ -18,7 +18,7 @@ Returns the current recovery key batch belonging to the authenticated user, incl
 
 ## Path
 
-`GET identities/recovery/`
+`GET identities/recovery`
 
 ## Headers
 

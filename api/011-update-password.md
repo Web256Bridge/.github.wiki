@@ -2,7 +2,7 @@
 id: 011
 title: Update Password
 method: PUT
-path: identities/password/
+path: identities/password
 auth_required: true
 tags: [password, update, authentication]
 category: Identity
@@ -18,7 +18,7 @@ Updates the authenticated user's password. Requires the current password to be s
 
 ## Path
 
-`PUT identities/password/`
+`PUT identities/password`
 
 ## Headers
 

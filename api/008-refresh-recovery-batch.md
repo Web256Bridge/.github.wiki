@@ -2,7 +2,7 @@
 id: 008
 title: Refresh Recovery Batch
 method: PUT
-path: identities/recovery/
+path: identities/recovery
 auth_required: true
 tags: [recovery, keys, batch, pdf]
 category: Identity
@@ -18,7 +18,7 @@ Replaces the keys of an existing inactive recovery batch with a newly generated 
 
 ## Path
 
-`PUT identities/recovery/`
+`PUT identities/recovery`
 
 ## Headers
 

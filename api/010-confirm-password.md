@@ -2,7 +2,7 @@
 id: 010
 title: Confirm Password
 method: POST
-path: identities/password/
+path: identities/password
 auth_required: true
 tags: [password, confirmation, authentication]
 category: Identity
@@ -18,7 +18,7 @@ Verifies that the submitted password matches the authenticated user's current pa
 
 ## Path
 
-`POST identities/password/`
+`POST identities/password`
 
 ## Headers
 

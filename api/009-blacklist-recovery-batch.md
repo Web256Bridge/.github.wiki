@@ -2,7 +2,7 @@
 id: 009
 title: Blacklist Recovery Batch
 method: DELETE
-path: identities/recovery/
+path: identities/recovery
 auth_required: true
 tags: [recovery, keys, batch, blacklist]
 category: Identity
@@ -18,7 +18,7 @@ Permanently invalidates the authenticated user's current recovery batch by marki
 
 ## Path
 
-`DELETE identities/recovery/`
+`DELETE identities/recovery`
 
 ## Headers
 

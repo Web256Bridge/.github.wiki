@@ -2,7 +2,7 @@
 id: 007
 title: Issue Recovery Batch
 method: POST
-path: identities/recovery/
+path: identities/recovery
 auth_required: true
 tags: [recovery, keys, batch, pdf]
 category: Identity
@@ -18,7 +18,7 @@ Generates a new set of 8 recovery keys for the authenticated user, stores their 
 
 ## Path
 
-`POST identities/recovery/`
+`POST identities/recovery`
 
 ## Headers
 
