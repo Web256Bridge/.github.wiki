@@ -1,5 +1,5 @@
 ---
-id: 003
+id: 002
 title: Sign In
 method: POST
 path: /identities/authenticate

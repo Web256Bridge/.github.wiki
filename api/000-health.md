@@ -1,5 +1,5 @@
 ---
-id: 001
+id: 000
 title: Health Check
 method: GET
 path: /health
@@ -78,7 +78,7 @@ This request does not expect a body.
 ## Related
 
 - `002-sign-in.md` — obtain the access token required by this endpoint.
-- `004-refresh-jwt.md` — refresh an expired access token.
+- `003-refresh-jwt.md` — refresh an expired access token.
 
 ## Notes
 

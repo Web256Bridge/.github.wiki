@@ -1,5 +1,5 @@
 ---
-id: 006
+id: 005
 title: Delete User
 method: DELETE
 path: /identities

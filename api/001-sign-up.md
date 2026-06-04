@@ -1,5 +1,5 @@
 ---
-id: 002
+id: 001
 title: Sign Up
 method: POST
 path: /identities

@@ -1,5 +1,5 @@
 ---
-id: 009
+id: 008
 title: Refresh Recovery Batch
 method: PUT
 path: identities/recovery/
@@ -75,9 +75,9 @@ A PDF file attachment containing the 8 new raw recovery keys, the username, and 
 
 ## Related
 
-- `007-get-recovery-batch.md` — check the current batch state before refreshing.
-- `010-blacklist-recovery-batch.md` — blacklist the active batch to make refresh possible.
-- `008-issue-recovery-batch.md` — issue a new batch if none exists.
+- `006-get-recovery-batch.md` — check the current batch state before refreshing.
+- `009-blacklist-recovery-batch.md` — blacklist the active batch to make refresh possible.
+- `007-issue-recovery-batch.md` — issue a new batch if none exists.
 
 ## Notes
 

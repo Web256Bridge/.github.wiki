@@ -1,5 +1,5 @@
 ---
-id: 008
+id: 007
 title: Issue Recovery Batch
 method: POST
 path: identities/recovery/
@@ -73,9 +73,9 @@ A PDF file attachment containing the 8 raw recovery keys, the username, and the 
 
 ## Related
 
-- `007-get-recovery-batch.md` — retrieve the batch state after issuing.
-- `009-refresh-recovery-batch.md` — replace an inactive batch with a new one.
-- `010-blacklist-recovery-batch.md` — blacklist the active batch before issuing a new one.
+- `006-get-recovery-batch.md` — retrieve the batch state after issuing.
+- `008-refresh-recovery-batch.md` — replace an inactive batch with a new one.
+- `009-blacklist-recovery-batch.md` — blacklist the active batch before issuing a new one.
 
 ## Notes
 

@@ -1,5 +1,5 @@
 ---
-id: 007
+id: 006
 title: Get Recovery Batch
 method: GET
 path: identities/recovery/
@@ -91,8 +91,8 @@ This request does not expect a body.
 
 ## Related
 
-- `008-issue-recovery-batch.md` — issue a new batch if none exists.
-- `010-blacklist-recovery-batch.md` — blacklist the current batch.
+- `007-issue-recovery-batch.md` — issue a new batch if none exists.
+- `009-blacklist-recovery-batch.md` — blacklist the current batch.
 
 ## Notes
 

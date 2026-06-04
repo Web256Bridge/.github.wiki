@@ -1,5 +1,5 @@
 ---
-id: 005
+id: 004
 title: Sign Out
 method: DELETE
 path: /identities/authenticate
@@ -61,8 +61,8 @@ This request does not return a response body on success. The refresh token cooki
 
 ## Related
 
-- `003-sign-in.md` — start a new session after signing out.
-- `004-refresh-jwt.md` — refresh the access token before it expires.
+- `002-sign-in.md` — start a new session after signing out.
+- `003-refresh-jwt.md` — refresh the access token before it expires.
 
 ## Notes
 

@@ -1,5 +1,5 @@
 ---
-id: 004
+id: 003
 title: Refresh JWT
 method: PUT
 path: /identities/authenticate
@@ -72,8 +72,8 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ## Related
 
-- `003-sign-in.md` — obtain the initial refresh token.
-- `005-sign-out.md` — invalidate the refresh token and terminate the session.
+- `002-sign-in.md` — obtain the initial refresh token.
+- `004-sign-out.md` — invalidate the refresh token and terminate the session.
 
 ## Notes
 

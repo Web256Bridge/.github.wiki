@@ -1,5 +1,5 @@
 ---
-id: 010
+id: 009
 title: Blacklist Recovery Batch
 method: DELETE
 path: identities/recovery/
@@ -68,7 +68,7 @@ This request does not return a response body on success.
 ## Related
 
 - `009-refresh-recovery-batch.md` — refresh the batch after blacklisting.
-- `007-get-recovery-batch.md` — confirm the batch state after blacklisting.
+- `006-get-recovery-batch.md` — confirm the batch state after blacklisting.
 
 ## Notes
 
