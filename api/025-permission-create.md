@@ -42,8 +42,8 @@ _This request does not expect query parameters._
 
 ```json
 {
-    "name": "Can export reports",
-    "content_type_id": 5
+  "name": "Can export reports",
+  "content_type_id": 5
 }
 ```
 
@@ -75,11 +75,11 @@ included in the response since a newly created permission has none assigned.
 
 ```json
 {
-    "id": 37,
-    "name": "Can export reports",
-    "model": "user",
-    "created_at": "2026-01-01T00:00:00Z",
-    "updated_at": "2026-01-01T00:00:00Z"
+  "id": 37,
+  "name": "Can export reports",
+  "model": "user",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z"
 }
 ```
 
