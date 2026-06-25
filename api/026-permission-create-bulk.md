@@ -45,9 +45,9 @@ An array of permission objects. Each object must contain:
 
 ```json
 [
-    { "name": "Can export reports", "content_type_id": 5 },
-    { "name": "Can archive records", "content_type_id": 5 },
-    { "name": "Can view analytics", "content_type_id": 3 }
+  { "name": "Can export reports", "content_type_id": 5 },
+  { "name": "Can archive records", "content_type_id": 5 },
+  { "name": "Can view analytics", "content_type_id": 3 }
 ]
 ```
 
@@ -64,9 +64,9 @@ The `codename` is generated server-side from `name` using the following rules:
 
 ## Response
 
-### 201 Created
+### 207 MULTI STATUS
 
-Returns a report of created and failed items. A `201` is returned even on
+Returns a report of created and failed items. A `207` is returned even on
 partial failure — the status reflects that at least an attempt was processed.
 
 | Field | Type | Description |
@@ -86,23 +86,23 @@ Each item in `failed`:
 {
     "created": [
         {
-            "id": 37,
-            "name": "Can export reports",
-            "model": "user",
-            "created_at": "2026-01-01T00:00:00Z",
-            "updated_at": "2026-01-01T00:00:00Z"
+          "id": 37,
+          "name": "Can export reports",
+          "model": "user",
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:00:00Z"
         }
     ],
     "failed": [
         {
-            "index": 1,
-            "name": "Can archive records",
-            "reason": "A permission with this name already exists for this content type"
+          "index": 1,
+          "name": "Can archive records",
+          "reason": "A permission with this name already exists for this content type"
         },
         {
-            "index": 2,
-            "name": "Can view analytics",
-            "reason": "Invalid content type"
+          "index": 2,
+          "name": "Can view analytics",
+          "reason": "Invalid content type"
         }
     ]
 }
